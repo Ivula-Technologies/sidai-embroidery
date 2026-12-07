@@ -19,7 +19,7 @@ Five pages (Home, What we stitch, Our work, About, Order) plus a 404 page. Plain
 Open tools/build.py, fill the CONFIG block at the top (WHATSAPP, PHONE, EMAIL, LOCATION, MAP_LINK, HOURS, socials, DOMAIN), then run `python3 tools/build.py` (pages are written to the repo root) and commit; Vercel redeploys main. Until WHATSAPP is set, WhatsApp buttons open WhatsApp with the message typed but no chat chosen, and the Order page shows "To be added".
 
 ## Still needed from the owner
-1. WhatsApp number for orders (most important), plus phone and email if different.
+1. DONE: owner Constine Chepchirchir, WhatsApp/phone +254 798 482 237. Still need an email if she has one.
 2. Shop location (and a Google Maps pin), and opening hours.
 3. Domain name she wants (e.g. sidaiembroidery.co.ke), or confirm a free Vercel link for now.
 4. Logo file if she has one (PNG/SVG). The site uses a typed wordmark matching the poster for now.

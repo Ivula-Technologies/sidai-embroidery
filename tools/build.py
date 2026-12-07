@@ -10,8 +10,8 @@ import html, json, os
 # Leave a value empty ("") until the owner confirms it. Empty values show as
 # "to be added" on the Contact page, and WhatsApp buttons open WhatsApp with the
 # message typed but no chat picked until WHATSAPP is set.
-WHATSAPP = ""            # international format, digits only, e.g. "254712345678"
-PHONE = ""               # as people should see it, e.g. "0712 345 678"
+WHATSAPP = "254798482237"         # international format, digits only, e.g. "254712345678"
+PHONE = "0798 482 237"         # as people should see it, e.g. "0712 345 678"
 EMAIL = ""               # e.g. "orders@sidaiembroidery.co.ke"
 LOCATION = ""            # e.g. "Shop 12, Example Mall, Nairobi"
 MAP_LINK = ""            # Google Maps share link for the shop
@@ -22,6 +22,7 @@ TIKTOK = ""
 DOMAIN = ""              # e.g. "https://sidaiembroidery.co.ke" (used for share previews)
 # ------------------------------------------------------------------------
 
+OWNER = "Constine Chepchirchir"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 NAME = "Sidai Embroidery"
 TAGLINE = "Stitching identity. Delivering excellence."
@@ -54,7 +55,8 @@ def head(file, title, desc):
     ld = {"@context": "https://schema.org", "@type": "Store", "name": NAME, "slogan": TAGLINE,
           "description": "Personalised Maasai fleece blankets, school logos and labels, hotel linens and corporate embroidery in Kenya.",
           "address": {"@type": "PostalAddress", "addressCountry": "KE"}}
-    if PHONE: ld["telephone"] = PHONE
+    ld["founder"] = {"@type": "Person", "name": OWNER}
+    if WHATSAPP: ld["telephone"] = "+" + WHATSAPP
     if EMAIL: ld["email"] = EMAIL
     if LOCATION: ld["address"]["streetAddress"] = LOCATION
     cfg = {"whatsapp": WHATSAPP, "hello": HELLO}
@@ -106,7 +108,7 @@ def foot():
     social = [(u, n) for u, n in ((INSTAGRAM, "Instagram"), (FACEBOOK, "Facebook"), (TIKTOK, "TikTok")) if u]
     soc = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{n}</a></li>' for u, n in social)
     reach = []
-    if PHONE: reach.append(f'<li><a href="tel:{e(PHONE.replace(" ", ""))}">{e(PHONE)}</a></li>')
+    if PHONE: reach.append(f'<li><a href="tel:+{e(WHATSAPP or PHONE.replace(" ", ""))}">{e(PHONE)}</a></li>')
     if EMAIL: reach.append(f'<li><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></li>')
     if LOCATION: reach.append(f'<li>{e(LOCATION)}</li>')
     reach.append(f'<li><a data-wa="{e(HELLO)}" href="contact.html">WhatsApp us</a></li>')
@@ -306,6 +308,7 @@ def about():
       <h2>Identity, stitched with care</h2>
       <p class="lead">Sidai Embroidery puts names, messages and logos onto the things people keep: a baby's first blanket, a school sweater, a hotel towel, a gift from a company to its people.</p>
       <p>We work on computerised multi-needle embroidery machines and finish every piece by hand. Our Maasai fleece blankets pair soft fleece with the bright shuka our culture is known for, so each gift carries both a personal message and a piece of home.</p>
+      <p>Sidai Embroidery is run by {OWNER}. Message her directly on WhatsApp with what you would like stitched.</p>
       <p>Whether it is one blanket or a few hundred uniforms, you see and approve the design before we stitch.</p>
       {wa_btn("Talk to us on WhatsApp")}
     </div>
@@ -343,6 +346,7 @@ def contact():
              "Hotel linens or towels", "Custom or Maasai-inspired wear", "Something else"]
     opts = "".join(f"<option>{e(i)}</option>" for i in items)
     wa_disp = PHONE or ("+" + WHATSAPP if WHATSAPP else "")
+    wa_link = "https://wa.me/" + WHATSAPP if WHATSAPP else None
     h += f"""<section style="padding-top:70px">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Order</span><h1 style="font-size:clamp(2.3rem,5vw,3.6rem)">Tell us what to stitch</h1><p class="lead">Fill this in and press the button. WhatsApp opens with your order already typed, so you only press send. We reply with a design proof and a price.</p></div>
@@ -366,8 +370,9 @@ def contact():
       <aside class="info">
         <h3>Reach us</h3>
         <dl>
-          {row("WhatsApp", wa_disp)}
-          {row("Phone", PHONE, "tel:" + PHONE.replace(" ", "") if PHONE else None)}
+          {row("WhatsApp", wa_disp, wa_link)}
+          {row("Talk to", OWNER)}
+          {row("Phone", PHONE, ("tel:+" + WHATSAPP if WHATSAPP else "tel:" + PHONE.replace(" ", "")) if PHONE else None)}
           {row("Email", EMAIL, "mailto:" + EMAIL if EMAIL else None)}
           {row("Find us", LOCATION, MAP_LINK or None)}
           {row("Open", HOURS)}
