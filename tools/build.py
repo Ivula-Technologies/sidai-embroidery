@@ -10,11 +10,11 @@ import html, json, os
 # Leave a value empty ("") until the owner confirms it. Empty values show as
 # "to be added" on the Contact page, and WhatsApp buttons open WhatsApp with the
 # message typed but no chat picked until WHATSAPP is set.
-WHATSAPP = "254798482237"         # international format, digits only, e.g. "254712345678"
-PHONE = "0798 482 237"         # as people should see it, e.g. "0712 345 678"
+WHATSAPP = "254792573840"         # international format, digits only, e.g. "254712345678"
+PHONE = "0792 573 840"         # as people should see it, e.g. "0712 345 678"
 EMAIL = ""               # e.g. "orders@sidaiembroidery.co.ke"
-LOCATION = ""            # e.g. "Shop 12, Example Mall, Nairobi"
-MAP_LINK = ""            # Google Maps share link for the shop
+LOCATION = "Narok town, opposite Chambai Hotel"            # e.g. "Shop 12, Example Mall, Nairobi"
+MAP_LINK = "https://www.google.com/maps/search/?api=1&query=Chambai+Hotel+Narok"            # Google Maps share link for the shop
 HOURS = ""               # e.g. "Mon to Sat, 8 AM to 6 PM"
 INSTAGRAM = ""           # full URLs
 FACEBOOK = ""
@@ -54,7 +54,7 @@ def head(file, title, desc):
     base = DOMAIN.rstrip("/") + "/" if DOMAIN else ""
     ld = {"@context": "https://schema.org", "@type": "Store", "name": NAME, "slogan": TAGLINE,
           "description": "Personalised Maasai fleece blankets, school logos and labels, hotel linens and corporate embroidery in Kenya.",
-          "address": {"@type": "PostalAddress", "addressCountry": "KE"}}
+          "address": {"@type": "PostalAddress", "addressLocality": "Narok", "addressCountry": "KE"}}
     ld["founder"] = {"@type": "Person", "name": OWNER}
     if WHATSAPP: ld["telephone"] = "+" + WHATSAPP
     if EMAIL: ld["email"] = EMAIL
@@ -110,7 +110,7 @@ def foot():
     reach = []
     if PHONE: reach.append(f'<li><a href="tel:+{e(WHATSAPP or PHONE.replace(" ", ""))}">{e(PHONE)}</a></li>')
     if EMAIL: reach.append(f'<li><a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a></li>')
-    if LOCATION: reach.append(f'<li>{e(LOCATION)}</li>')
+    if LOCATION: reach.append(f'<li><a href="{e(MAP_LINK)}" target="_blank" rel="noopener">{e(LOCATION)}</a></li>' if MAP_LINK else f'<li>{e(LOCATION)}</li>')
     reach.append(f'<li><a data-wa="{e(HELLO)}" href="contact.html">WhatsApp us</a></li>')
     links = "".join(f'<li><a href="{f}">{e(t)}</a></li>' for f, t in PAGES)
     return f"""</main>
@@ -119,7 +119,7 @@ def foot():
     <div class="cols">
       <div>
         <a class="logo" href="index.html"><span class="s">Sidai</span><span class="e">EMBROIDERY</span></a>
-        <p style="margin-top:18px;max-width:360px">{TAGLINE} Names, messages and logos stitched onto blankets, uniforms, linens and branded wear in Kenya.</p>
+        <p style="margin-top:18px;max-width:360px">{TAGLINE} Names, messages and logos stitched onto blankets, uniforms, linens and branded wear in Narok, Kenya.</p>
       </div>
       <div><h4>Pages</h4><ul>{links}</ul></div>
       <div><h4>Reach us</h4><ul>{"".join(reach)}{soc}</ul></div>
@@ -157,7 +157,7 @@ def index():
   <div class="wrap">
     <span class="tag">{TAGLINE}</span>
     <h1>Names, logos and messages, stitched to last.</h1>
-    <p>Personalised Maasai fleece blankets, school badges and labels, hotel linens and branded wear, embroidered on our own machines in Kenya.</p>
+    <p>Personalised Maasai fleece blankets, school badges and labels, hotel linens and branded wear, embroidered on our own machines in Narok town.</p>
     <div class="ctas">{wa_btn()}<a class="btn btn-ghost" href="gallery.html">See our work</a></div>
   </div>
 </section>
