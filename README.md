@@ -23,7 +23,7 @@ Open tools/build.py, fill the CONFIG block at the top (WHATSAPP, PHONE, EMAIL, L
 2. Shop location (and a Google Maps pin), and opening hours.
 3. Domain name she wants (e.g. sidaiembroidery.co.ke), or confirm a free Vercel link for now.
 4. Logo file if she has one (PNG/SVG). The site uses a typed wordmark matching the poster for now.
-5. Instagram / Facebook / TikTok links.
+5. Instagram / Facebook links (TikTok DONE: @sidai.embroidery).
 6. Photos of school crests/labels and hotel towels she has actually done, to replace the two "Sample layout" cards.
 7. Her name and a line or two of her story for the About page (optional).
 8. OK to show these customer pieces: the "Asante from KHOPAK" branded blankets and the name blankets (Tiarah Angel, Tyrell). If not, we swap them out.

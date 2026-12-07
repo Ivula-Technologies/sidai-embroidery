@@ -18,7 +18,7 @@ MAP_LINK = ""            # Google Maps share link for the shop
 HOURS = ""               # e.g. "Mon to Sat, 8 AM to 6 PM"
 INSTAGRAM = ""           # full URLs
 FACEBOOK = ""
-TIKTOK = ""
+TIKTOK = "https://www.tiktok.com/@sidai.embroidery"
 DOMAIN = ""              # e.g. "https://sidaiembroidery.co.ke" (used for share previews)
 # ------------------------------------------------------------------------
 
@@ -282,7 +282,7 @@ GALLERY = [
 def gallery():
     h = head("gallery.html", "Our work", "Photos and videos of real Sidai Embroidery orders: name blankets, scripture fleece, corporate logos, branded aprons and Maasai-inspired wear.")
     h += page_hero("Our work", "Real orders, straight from the workshop",
-                   "Every photo and video here is our own work. Tap a photo to see it bigger, or play a video.", "hero-tall", "logo-stitch")
+                   "Every photo and video here is our own work. Tap a photo to see it bigger, or play a video. More on our TikTok, @sidai.embroidery.", "hero-tall", "logo-stitch")
     chips = [("all", "All"), ("blankets", "Blankets"), ("corporate", "Corporate"), ("wear", "Wear"), ("workshop", "In the workshop")]
     h += '<section><div class="wrap"><div class="chips" role="group" aria-label="Filter">' + "".join(
         f'<button class="chip" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{t}</button>' for k, t in chips) + '</div><div class="grid">'
@@ -376,6 +376,7 @@ def contact():
           {row("Email", EMAIL, "mailto:" + EMAIL if EMAIL else None)}
           {row("Find us", LOCATION, MAP_LINK or None)}
           {row("Open", HOURS)}
+          {row("TikTok", "@sidai.embroidery" if TIKTOK else "", TIKTOK or None)}
         </dl>
         <p style="margin-top:26px">{wa_btn("Just say hello")}</p>
       </aside>
